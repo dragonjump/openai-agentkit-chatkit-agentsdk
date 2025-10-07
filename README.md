@@ -24,6 +24,11 @@ Copy the example file and fill in the required values:
 
 ```bash
 cp .env.example .env.local
+
+
+OPENAI_API_KEY=dummy
+NEXT_PUBLIC_CHATKIT_WORKFLOW_ID=dummy
+GMAIL_MCP_AUTH=dummy
 ```
 
 ### 3. Configure ChatKit credentials
@@ -47,6 +52,19 @@ Visit `http://localhost:3000` and start chatting. Use the prompts on the start s
 ```bash
 npm run build
 npm start
+```
+## 6a. Test the chatkit (forked from original repo)
+
+```bash
+ http://localhost:3000
+ 
+```
+
+## 6b. Test the sdk
+
+```bash
+ http://localhost:3000/workflow-chat
+
 ```
 
 ## Customization Tips

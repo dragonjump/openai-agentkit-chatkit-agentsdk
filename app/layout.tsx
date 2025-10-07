@@ -1,4 +1,4 @@
-import Script from "next/script";
+import ChatKitScriptLoader from "@/components/ChatKitScriptLoader";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -15,10 +15,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <Script
-          src="https://cdn.platform.openai.com/deployments/chatkit/chatkit.js"
-          strategy="beforeInteractive"
-        />
+        {/* Client component will load the ChatKit script and dispatch events */}
+        <ChatKitScriptLoader />
       </head>
       <body className="antialiased">{children}</body>
     </html>

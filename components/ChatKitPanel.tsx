@@ -204,6 +204,20 @@ export function ChatKitPanel({
           });
         }
 
+        // Expose the full response for local dev debugging so you can inspect
+        // it from the browser console: window.__CHATKIT_LAST_CREATE_SESSION
+        try {
+          if (isDev && typeof window !== "undefined") {
+            (window as any).__CHATKIT_LAST_CREATE_SESSION = {
+              status: response.status,
+              ok: response.ok,
+              body: data,
+            };
+          }
+        } catch (e) {
+          // ignore
+        }
+
         let data: Record<string, unknown> = {};
         if (raw) {
           try {
@@ -214,6 +228,20 @@ export function ChatKitPanel({
               parseError
             );
           }
+        }
+
+        // Expose the full response for local dev debugging so you can inspect
+        // it from the browser console: window.__CHATKIT_LAST_CREATE_SESSION
+        try {
+          if (isDev && typeof window !== "undefined") {
+            (window as any).__CHATKIT_LAST_CREATE_SESSION = {
+              status: response.status,
+              ok: response.ok,
+              body: data,
+            };
+          }
+        } catch (e) {
+          // ignore
         }
 
         if (!response.ok) {
@@ -341,6 +369,22 @@ export function ChatKitPanel({
       hasError: Boolean(blockingError),
       workflowId: WORKFLOW_ID,
     });
+  }
+
+  // Expose internal panel state for local debugging
+  try {
+    if (isDev && typeof window !== "undefined") {
+      (window as any).__CHATKIT_PANEL_STATE = {
+        isInitializingSession,
+        hasControl: Boolean(chatkit.control),
+        scriptStatus,
+        blockingError,
+        workflowId: WORKFLOW_ID,
+        widgetInstanceKey,
+      } as const;
+    }
+  } catch (e) {
+    // ignore
   }
 
   return (
